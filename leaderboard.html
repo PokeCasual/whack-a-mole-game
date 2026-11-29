@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chef Whack! — Papan Peringkat</title>
+
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet terpusat -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="leaderboard">
+  <main class="page-wrapper leaderboard-layout">
+    <section class="card leaderboard-card" aria-labelledby="leaderboard-title">
+      <header class="leaderboard-header">
+        <div class="leaderboard-title-wrap">
+          <div class="brand-icon-sm" id="leaderboard-brand-icon" aria-hidden="true"></div>
+          <div>
+            <h1 id="leaderboard-title" class="leaderboard-title">Papan Peringkat Chef</h1>
+            <p class="leaderboard-subtitle">
+              Rekor skor tertinggi dari dapur Chef Whack!
+            </p>
+          </div>
+        </div>
+
+        <div class="leaderboard-actions">
+          <!-- Tombol kembali ke game.html hanya ditampilkan jika user sudah login -->
+          <a
+            href="game.html"
+            id="btn-back-game"
+            class="btn btn-primary"
+            hidden
+          >
+            Kembali ke Game
+          </a>
+          <a href="index.html" class="btn btn-secondary">
+            Kembali ke Login
+          </a>
+        </div>
+      </header>
+
+      <!-- Tabel Peringkat -->
+      <div class="table-responsive">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-rank">Peringkat</th>
+              <th scope="col">Username</th>
+              <th scope="col">Level</th>
+              <th scope="col" class="col-score">Skor</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <!-- Baris tabel diisi secara dinamis oleh script.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pesan saat belum ada data skor -->
+      <div id="leaderboard-empty" class="empty-state" hidden>
+        <p>Belum ada catatan skor di papan peringkat.</p>
+        <a href="index.html" class="btn btn-primary">Mulai Memasak Sekarang</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

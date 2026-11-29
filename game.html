@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chef Whack! — Dapur Bermain</title>
+
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet terpusat -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="game">
+  <main class="page-wrapper game-layout">
+    <!-- HUD (Header Informasi Pemain, Nyawa, Timer, dan Skor) -->
+    <header class="card hud-bar" aria-label="Informasi permainan">
+      <div class="hud-player">
+        <div class="hud-brand-mini" id="hud-brand-icon" aria-hidden="true"></div>
+        <div class="hud-player-meta">
+          <span class="hud-label">Chef Aktif</span>
+          <div class="hud-player-row">
+            <strong id="hud-username" class="hud-username">-</strong>
+            <span id="hud-level" class="level-badge">Easy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <!-- Indikator 3 nyawa / darah -->
+        <div class="hud-stat-box">
+          <span class="hud-label">Nyawa</span>
+          <div id="hud-hearts" class="hearts-container" aria-label="Sisa nyawa"></div>
+        </div>
+
+        <!-- Timer hitung mundur 45 detik -->
+        <div class="hud-stat-box">
+          <span class="hud-label">Waktu</span>
+          <span id="hud-timer" class="hud-value hud-timer">45s</span>
+        </div>
+
+        <!-- Skor saat ini -->
+        <div class="hud-stat-box">
+          <span class="hud-label">Skor</span>
+          <span id="hud-score" class="hud-value hud-score">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Area Papan Kompor & Wajan -->
+    <section class="card stove-board" aria-label="Area memasak">
+      <div class="stove-header">
+        <p class="stove-hint">
+          Klik makanan matang untuk <strong>+10</strong> poin, jangan sentuh yang gosong!
+        </p>
+      </div>
+
+      <!-- Grid wajan di-render secara dinamis oleh script.js sesuai level -->
+      <div id="pan-grid" class="pan-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Modal Overlay Finish & Game Over -->
+  <div
+    id="result-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="card modal-card">
+      <div id="modal-icon" class="modal-icon" aria-hidden="true"></div>
+      <h2 id="modal-title" class="modal-title">Finish!</h2>
+      <p id="modal-subtitle" class="modal-subtitle">
+        Waktu habis! Hidangan dapurmu luar biasa.
+      </p>
+
+      <div class="modal-score-box">
+        <span class="modal-score-label">Total Skor Akhir</span>
+        <strong id="modal-final-score" class="modal-final-score">0</strong>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-play-again" class="btn btn-primary btn-full">
+          Main Lagi
+        </button>
+        <a href="leaderboard.html" class="btn btn-secondary btn-full">
+          Lihat Leaderboard
+        </a>
+        <a href="index.html" class="btn btn-ghost btn-full">
+          Kembali ke Login
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

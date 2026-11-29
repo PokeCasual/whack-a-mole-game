@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chef Whack! — Login Dapur</title>
+
+  <!-- Google Fonts: Fredoka (judul, skor, tombol) & Plus Jakarta Sans (form, label, tabel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet terpusat -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!-- Atribut data-page digunakan oleh script.js untuk mendeteksi halaman aktif -->
+<body data-page="login">
+  <main class="page-wrapper page-centered">
+    <section class="card login-card" aria-labelledby="login-title">
+      <!-- Header merek Chef Whack! -->
+      <header class="brand-header">
+        <div class="brand-icon" id="login-brand-icon" aria-hidden="true"></div>
+        <h1 id="login-title" class="brand-title">Chef Whack!</h1>
+        <p class="brand-subtitle">
+          Tangkap hidangan matang dari wajan, hindari makanan gosong!
+        </p>
+      </header>
+
+      <!-- Form Login & Pemilihan Level -->
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="username" class="form-label">Username Chef</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-input"
+            placeholder="Contoh: ChefBudi"
+            autocomplete="username"
+            maxlength="24"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password Dapur</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder="Masukkan password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="level" class="form-label">Tingkat Kesulitan</label>
+          <select id="level" name="level" class="form-select" required>
+            <option value="Easy">Easy — 2 Wajan (Santai)</option>
+            <option value="Medium">Medium — 4 Wajan (Sedang)</option>
+            <option value="Hard">Hard — 6 Wajan (Cepat!)</option>
+          </select>
+        </div>
+
+        <!-- Pesan error validasi jika input kosong -->
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-full">
+            Mulai Memasak
+          </button>
+          <a href="leaderboard.html" class="btn btn-secondary btn-full">
+            Lihat Papan Peringkat
+          </a>
+        </div>
+      </form>
+
+      <!-- Panduan singkat aturan main -->
+      <aside class="mini-guide" aria-label="Aturan main singkat">
+        <div class="guide-item">
+          <span class="guide-dot guide-dot-fresh" aria-hidden="true"></span>
+          <span>Klik makanan matang: <strong>+10 Skor</strong></span>
+        </div>
+        <div class="guide-item">
+          <span class="guide-dot guide-dot-burnt" aria-hidden="true"></span>
+          <span>Klik makanan gosong: <strong>-1 Nyawa</strong></span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
