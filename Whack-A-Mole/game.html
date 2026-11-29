@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Whack! - Dapur Memasak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="game">
+  <main class="page-container game-container">
+    <!-- HUD Pemain, Darah Minecraft, Timer, Skor -->
+    <header class="card hud-card">
+      <div class="hud-player">
+        <div class="hud-brand-mini">
+          <img src="Asset/15_burger.png" alt="" class="pixel-art hud-mini-icon">
+          <span class="hud-app-name">Chef Whack!</span>
+        </div>
+        <div class="hud-identity">
+          <span id="hud-username" class="hud-username">-</span>
+          <span id="hud-level" class="level-badge">Easy</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="stat-label">Darah</span>
+          <div id="hud-lives" class="hearts-group" aria-label="Sisa Darah"></div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Waktu</span>
+          <span id="hud-timer" class="stat-value stat-timer">45s</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Skor</span>
+          <span id="hud-score" class="stat-value stat-score">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Card Grid Meja Kayu (Asset/wood.png) -->
+    <section class="card board-card" aria-label="Area Meja Dapur">
+      <div class="board-topbar">
+        <div class="board-tips">
+          <span class="tip-pill tip-fresh">Matang: +10</span>
+          <span class="tip-pill tip-burnt">Gosong: -1 Darah</span>
+        </div>
+        <a href="index.html" class="btn btn-ghost btn-sm">Ganti Akun</a>
+      </div>
+      <div id="game-grid" class="game-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Modal Finish & Game Over -->
+  <div id="result-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="card modal-card">
+      <div id="modal-badge" class="modal-badge">🎉</div>
+      <h2 id="modal-title" class="modal-title">Finish!</h2>
+      <p id="modal-subtitle" class="modal-subtitle"></p>
+      <div class="modal-score-box">
+        <span class="stat-label">Total Skor Akhir</span>
+        <span id="modal-score" class="modal-score-value">0</span>
+      </div>
+      <div class="modal-meta">
+        <div class="meta-item"><span>Chef</span><strong id="modal-username">-</strong></div>
+        <div class="meta-item"><span>Level</span><strong id="modal-level">-</strong></div>
+        <div class="meta-item"><span>Sisa Darah</span><strong id="modal-lives">3/3</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btn-play-again" class="btn btn-primary btn-full">Main Lagi</button>
+        <a href="leaderboard.html" class="btn btn-secondary btn-full">Lihat Leaderboard</a>
+        <a href="index.html" class="btn btn-ghost btn-full">Kembali ke Login</a>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

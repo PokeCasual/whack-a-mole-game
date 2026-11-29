@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Whack! - Login Dapur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+  <main class="page-container">
+    <section class="card login-card" aria-labelledby="app-title">
+      <header class="brand-header">
+        <div class="brand-badge" aria-hidden="true">
+          <img src="Asset/15_burger.png" alt="" class="pixel-art brand-food-icon">
+        </div>
+        <h1 id="app-title" class="brand-title">Chef Whack!</h1>
+        <p class="brand-subtitle">Ketuk hidangan matang secepat mungkin, hindari yang gosong!</p>
+      </header>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="username" class="form-label">Username Chef</label>
+          <input type="text" id="username" class="form-input" placeholder="Contoh: ChefBudi" autocomplete="username" maxlength="24" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="Masukkan password..." autocomplete="current-password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="level" class="form-label">Pilih Tingkat Kesulitan</label>
+          <select id="level" class="form-select">
+            <option value="Easy">Easy (2 Piring • Santai)</option>
+            <option value="Medium">Medium (4 Piring • Sedang)</option>
+            <option value="Hard">Hard (6 Piring • Cepat)</option>
+          </select>
+        </div>
+
+        <p id="login-error" class="form-error hidden" role="alert"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-full">Mulai Memasak</button>
+          <a href="leaderboard.html" class="btn btn-secondary btn-full">Lihat Leaderboard</a>
+        </div>
+      </form>
+
+      <footer class="login-legend">
+        <span><i class="legend-dot legend-fresh"></i> Matang: <strong>+10 Skor</strong></span>
+        <span><i class="legend-dot legend-burnt"></i> Gosong: <strong>-1 Darah</strong></span>
+      </footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

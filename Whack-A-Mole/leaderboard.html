@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Whack! - Papan Peringkat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="leaderboard">
+  <main class="page-container leaderboard-container">
+    <section class="card leaderboard-card" aria-labelledby="leaderboard-title">
+      <header class="leaderboard-header">
+        <div class="leaderboard-title-wrap">
+          <div class="brand-badge brand-badge-sm" aria-hidden="true">
+            <img src="Asset/18_burrito.png" alt="" class="pixel-art brand-food-icon">
+          </div>
+          <div>
+            <h1 id="leaderboard-title" class="leaderboard-title">Papan Peringkat</h1>
+            <p class="leaderboard-subtitle">Rekor skor tertinggi para chef di dapur Chef Whack!</p>
+          </div>
+        </div>
+        <div id="active-user-pill" class="active-user-pill hidden"></div>
+      </header>
+
+      <div class="table-wrapper">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>Username</th>
+              <th>Level</th>
+              <th class="text-right">Skor</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+        <div id="leaderboard-empty" class="empty-state hidden">
+          <img src="Asset/02_dish_2.png" alt="" class="pixel-art empty-dish-img">
+          <p class="empty-title">Belum ada skor tercatat!</p>
+          <p class="empty-desc">Mulai memasak untuk mencatat skor pertamamu.</p>
+        </div>
+      </div>
+
+      <footer class="leaderboard-actions">
+        <a id="btn-back-game" href="game.html" class="btn btn-primary hidden">Kembali ke Game</a>
+        <a href="index.html" class="btn btn-secondary">Kembali ke Login</a>
+      </footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
